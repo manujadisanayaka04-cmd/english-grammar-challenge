@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10172a">
+<title>English Grammar Challenge</title>
+<style>
+:root{--bg:#0b1020;--panel:#151e33;--panel2:#1d2942;--text:#f4f7ff;--muted:#aab6ce;--blue:#6d8cff;--cyan:#43d9d0;--green:#35c98a;--red:#ff647c;--line:#2b3956}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0%,#24365e 0,transparent 35%),linear-gradient(145deg,#0b1020,#111a2d 60%,#10172a);font-family:system-ui,-apple-system,"Noto Sans Sinhala",sans-serif;color:var(--text);padding:18px}
+.wrap{max-width:760px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 22px}
+.brand{font-weight:850;letter-spacing:.4px;font-size:18px}.brand span{color:var(--cyan)}
+.pill{border:1px solid var(--line);background:#18233a;color:var(--muted);padding:7px 11px;border-radius:999px;font-size:12px}
+.card{background:rgba(21,30,51,.96);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,32px);box-shadow:0 20px 60px #0005}
+.hero{text-align:center;padding:34px 12px 24px}
+.logo{width:76px;height:76px;margin:0 auto 18px;border-radius:23px;display:grid;place-items:center;font-size:38px;background:linear-gradient(135deg,#6d8cff,#43d9d0);box-shadow:0 12px 35px #4d8dff44}
+h1{font-size:clamp(27px,6vw,42px);margin:0 0 8px;line-height:1.15}
+.sub{color:var(--muted);line-height:1.7;margin:0 auto 22px;max-width:520px}
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 26px}
+.tag{font-size:12px;color:#dce7ff;background:#202e4a;border:1px solid #344767;border-radius:999px;padding:7px 11px}
+button{font:inherit;cursor:pointer;border:0}
+.primary{background:linear-gradient(100deg,#6d8cff,#5272ed);color:white;font-weight:800;padding:14px 24px;border-radius:14px;box-shadow:0 8px 22px #5272ed44}
+.primary:active,.secondary:active,.option:active{transform:scale(.985)}
+.secondary{background:#253451;color:#eaf0ff;border:1px solid #3a4c6d;padding:11px 16px;border-radius:12px;font-weight:700}
+.topstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.stat{background:#10192b;border:1px solid var(--line);border-radius:14px;padding:11px;text-align:center}
+.stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}.stat strong{font-size:20px}
+.progressline{height:7px;background:#283651;border-radius:99px;overflow:hidden;margin:12px 0 22px}
+.progressfill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;gap:10px}
+.topic{color:var(--cyan);font-weight:800;font-size:12px;letter-spacing:.7px;text-transform:uppercase}
+.question{font-size:clamp(21px,4.5vw,29px);font-weight:800;line-height:1.5;margin:18px 0 20px}
+.options{display:grid;gap:11px}
+.option{width:100%;text-align:left;color:var(--text);background:#1c2942;border:1.5px solid #344562;border-radius:14px;padding:14px 15px;display:flex;align-items:center;gap:12px;transition:.15s}
+.option:hover:not(:disabled){border-color:#819aff;background:#243555}
+.letter{width:31px;height:31px;flex:0 0 31px;border-radius:9px;background:#2c3c5d;display:grid;place-items:center;font-weight:850;color:#cbd8ff}
+.option.correct{border-color:var(--green);background:#153d37}.option.correct .letter{background:var(--green);color:#06251b}
+.option.wrong{border-color:var(--red);background:#482533}.option.wrong .letter{background:var(--red);color:#35101a}
+.option:disabled{cursor:default;opacity:1}
+.feedback{display:none;margin-top:16px;padding:14px 15px;border-radius:14px;line-height:1.7;background:#102d2b;border:1px solid #24685a;color:#d9fff1}
+.feedback.bad{background:#38212b;border-color:#71394a;color:#ffe2e8}
+.feedback strong{display:block;margin-bottom:4px}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+.next{display:none}
+.smallnote{text-align:center;color:var(--muted);font-size:12px;margin-top:18px;line-height:1.6}
+.result{text-align:center;padding:22px 4px}
+.scorecircle{width:128px;height:128px;border-radius:50%;margin:8px auto 18px;display:grid;place-items:center;background:conic-gradient(var(--cyan) 0deg,#2a3854 0deg);position:relative}
+.scorecircle:before{content:"";position:absolute;inset:9px;background:#151e33;border-radius:50%}
+.scorecircle div{position:relative}.scorecircle b{font-size:30px;display:block}.scorecircle small{color:var(--muted)}
+.hidden{display:none!important}
+@media(max-width:480px){body{padding:12px}.card{border-radius:19px}.actions{align-items:stretch}.actions button{flex:1}.topstats{gap:7px}.stat{padding:9px 5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">GRAMMAR <span>CHALLENGE</span></div><div class="pill">සිංහල සහාය • Offline</div></header>
+<section class="card hero" id="home">
+<div class="logo">📘</div>
+<h1>English Grammar<br><span style="color:var(--cyan)">Challenge</span></h1>
+<p class="sub">Passive Voice සහ Verb Tenses පුහුණු වෙන්න. ප්‍රශ්න ඉවර වුණාම අලුත් අනුපිළිවෙළකින් නැවත පටන් ගන්නවා!</p>
+<div class="tags"><span class="tag">✍️ Multiple Choice</span><span class="tag">💬 සිංහල Feedback</span><span class="tag">🔁 දිගටම ප්‍රශ්න</span><span class="tag">📱 Mobile Friendly</span></div>
+<button class="primary" id="startBtn">▶ ක්‍රීඩාව පටන් ගන්න</button>
+</section>
+<section class="card hidden" id="game">
+<div class="topstats"><div class="stat"><small>මුළු ප්‍රශ්න</small><strong id="total">0</strong></div><div class="stat"><small>නිවැරදි</small><strong id="score">0</strong></div><div class="stat"><small>නිවැරදි අනුපාතය</small><strong id="percent">0%</strong></div></div>
+<div class="qmeta"><span id="roundText">වටය 1</span><span class="topic" id="topic">PASSIVE VOICE</span></div>
+<div class="progressline"><div class="progressfill" id="progress"></div></div>
+<div class="qmeta"><span id="number">ප්‍රශ්නය 1</span><span id="streak">🔥 අඛණ්ඩව 0</span></div>
+<div class="question" id="question"></div><div class="options" id="options"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="actions"><button class="secondary" id="homeBtn">⌂ මුල් පිටුව</button><button class="primary next" id="nextBtn">ඊළඟ ප්‍රශ්නය →</button></div>
+</section>
+<section class="card hidden result" id="result"><div style="font-size:46px">🏆</div><h1>හොඳ වැඩක්!</h1><p class="sub">ඔයාගේ මේ සැසියේ ප්‍රතිඵලය</p><div class="scorecircle" id="circle"><div><b id="finalPercent">0%</b><small>නිවැරදි</small></div></div><h2 id="finalScore">0 / 0</h2><p class="sub" id="message"></p><button class="primary" id="continueBtn">තව ප්‍රශ්න කරමු →</button><button class="secondary" id="resultHome">මුල් පිටුව</button></section>
+</div>
+<script>
+const bank=[
+{q:"The museum ........ by thousands of people every year.",t:"Passive Voice",o:["visits","is visited","visited","is visiting"],a:1,e:"Museum එකට මිනිසුන් පැමිණෙන නිසා Passive Voice අවශ්‍යයි. Every year යනු පුරුද්දක්; is visited යෙදේ."},
+{q:"The farmers ........ the fields when it started to rain.",t:"Past Continuous",o:["were watering","are watering","have watered","will water"],a:0,e:"When it started යනු අතීත සිදුවීමක්. දැනට සිදුවෙමින් තිබූ ක්‍රියාව were watering වේ."},
+{q:"The lost bag ........ at the bus station yesterday.",t:"Passive Voice",o:["finds","is found","was found","will find"],a:2,e:"Yesterday අතීත කාලයයි. Bag එක සොයාගනු ලැබූ නිසා was found යෙදේ."},
+{q:"My brother ........ in this school since 2022.",t:"Present Perfect",o:["studies","studied","has studied","is studying"],a:2,e:"Since 2022 යනු අතීතයේ ආරම්භ වී තවමත් සම්බන්ධයක් ඇති කාලයකි."},
+{q:"The meeting ........ at 9.00 a.m. tomorrow.",t:"Future Passive",o:["held","will be held","was held","is holding"],a:1,e:"Tomorrow අනාගත කාලයයි. රැස්වීම පවත්වනු ලබන නිසා will be held යෙදේ."},
+{q:"Listen! Someone ........ at the door.",t:"Present Continuous",o:["knocks","knocked","is knocking","has knocked"],a:2,e:"Listen! යන්නෙන් දැන් සිදුවන ක්‍රියාවක් හඳුන්වයි. is knocking යෙදේ."},
+{q:"The classroom floors ........ every Friday.",t:"Passive Voice",o:["wash","are washed","were washing","has washed"],a:1,e:"Every Friday පුරුද්දක්. Floors බහුවචන නිසා are washed යෙදේ."},
+{q:"She ........ her project before the teacher arrived.",t:"Past Perfect",o:["finishes","has finished","had finished","will finish"],a:2,e:"අතීතයේ තවත් සිදුවීමකට පෙර අවසන් වූ ක්‍රියාවක් සඳහා had finished යෙදේ."},
+{q:"The old computers ........ next month.",t:"Future Passive",o:["will replace","are replaced","will be replaced","replaced"],a:2,e:"Next month අනාගතයයි. Computers මාරු කරනු ලබන න���සා will be replaced යෙදේ."},
+{q:"We ........ to Kandy last school holiday.",t:"Past Simple",o:["go","have gone","went","are going"],a:2,e:"Last school holiday නිමවූ අතීත කාලයකි. went යෙදේ."},
+{q:"The invitations ........ by the secretary at the moment.",t:"Present Continuous Passive",o:["are being prepared","were prepared","prepare","has prepared"],a:0,e:"At the moment දැන් සිදුවන ක්‍රියාවකි. are being prepared යෙදේ."},
+{q:"He usually ........ breakfast at 7 a.m.",t:"Present Simple",o:["is having","have","has","had"],a:2,e:"Usually පුරුද්දක් පෙන්වයි. He සමඟ has යෙදේ."},
+{q:"The trees ........ during the storm last night.",t:"Passive Voice",o:["were damaged","are damaging","damage","will be damaged"],a:0,e:"Last night අතීත කාලයයි. Trees වලට හානි සිදු වූ නිසා were damaged යෙදේ."},
+{q:"I ........ this book twice.",t:"Present Perfect",o:["read yesterday","have read","am reading","will read"],a:1,e:"Twice යන්නෙන් මේ වන විට අත්දැකීම් ගණන පෙන්වයි. have read යෙදේ."},
+{q:"While the teacher was explaining, the students ........ notes.",t:"Past Continuous",o:["take","were taking","are taking","have taken"],a:1,e:"අතීත ක්‍රියාවක අතරතුර සිදුවූ ක්‍රියාව සඳහා were taking යෙදේ."},
+{q:"The national anthem ........ before the ceremony began.",t:"Past Perfect Passive",o:["had been sung","has sung","is singing","will sing"],a:0,e:"Ceremony began කිරීමට පෙර ගීතය ගායනා කර අවසන්. had been sung යෙදේ."},
+{q:"They ........ a new library next year.",t:"Future Simple",o:["built","builds","will build","are build"],a:2,e:"Next year අනාගතයයි. They සමඟ will build යෙදේ."},
+{q:"The parcels ........ already.",t:"Present Perfect Passive",o:["has delivered","have been delivered","are delivering","was delivered"],a:1,e:"Already සමඟ Present Perfect Passive. have been delivered යෙදේ."},
+{q:"When I called her, she ........ a shower.",t:"Past Continuous",o:["takes","was taking","has taken","will take"],a:1,e:"අමතන ලද අවස්ථාවේදී සිදුවෙමින් තිබූ ක්‍රියාව was taking වේ."},
+{q:"English ........ in many countries.",t:"Passive Voice",o:["speaks","is spoken","spoke","is speaking"],a:1,e:"English කතා කරනු ලබන භාෂාවක් නිසා is spoken යෙදේ."},
+{q:"By the time we reached the cinema, the film ........ .",t:"Past Perfect",o:["starts","has started","had started","will start"],a:2,e:"අපි ළඟා වීමට පෙර චිත්‍රපටය ආරම්භ වී තිබුණා. had started යෙදේ."},
+{q:"The windows ........ right now.",t:"Present Continuous Passive",o:["are being cleaned","cleaned","have cleaned","will clean"],a:0,e:"Right now දැන් සිදුවන ක්‍රියාවකි. are being cleaned යෙදේ."},
+{q:"My parents ........ to Colombo next weekend.",t:"Future Simple",o:["travelled","travels","will travel","have travel"],a:2,e:"Next weekend අනාගතයයි. will travel යෙදේ."},
+{q:"The bridge ........ in 1998.",t:"Past Simple Passive",o:["builds","was built","is building","will be built"],a:1,e:"In 1998 අතීත කාලයයි. was built යෙදේ."},
+{q:"She ........ her homework yet.",t:"Present Perfect",o:["hasn't finished","didn't finished","isn't finish","won't finished"],a:0,e:"Yet සමඟ බොහෝ විට Present Perfect යෙදේ. hasn't finished යෙදේ."},
+{q:"The prizes ........ to the winners next Monday.",t:"Future Passive",o:["give","gave","will be given","are giving"],a:2,e:"Next Monday අනාගතයයි. will be given යෙදේ."},
+{q:"At 8 p.m. yesterday, we ........ dinner.",t:"Past Continuous",o:["have","were having","are having","will have"],a:1,e:"අතීතයේ නිශ්චිත වේලාවකදී සිදුවෙමින් තිබූ ක්‍රියාව were having වේ."},
+{q:"The school garden ........ by the students every month.",t:"Passive Voice",o:["maintains","is maintained","maintained","is maintaining"],a:1,e:"Every month පුරුද්දක්. is maintained යෙදේ."},
+{q:"I ........ my keys, so I cannot open the door.",t:"Present Perfect",o:["lose","lost yesterday","have lost","am losing"],a:2,e:"ප්‍රතිඵලය දැන් පවතින නිසා have lost යෙදේ."},
+{q:"The report ........ before Friday.",t:"Future Passive",o:["must submit","must be submitted","must submitted","must be submitting"],a:1,e:"Must පසුව be + past participle යෙදේ. must be submitted යෙදේ."}
+];
+let deck=[],index=0,total=0,score=0,streak=0,round=1,answered=false;
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a}
+function start(){total=0;score=0;streak=0;round=1;deck=shuffle([...bank]);index=0;$("home").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");loadQuestion()}
+function loadQuestion(){answered=false;const item=deck[index];$("total").textContent=total;$("score").textContent=score;$("percent").textContent=total?Math.round(score/total*100)+"%":"0%";$("roundText").textContent="වටය "+round;$("topic").textContent=item.t;$("number").textContent="ප්‍රශ්නය "+(total+1);$("streak").textContent="🔥 අඛණ්ඩව "+streak;$("question").textContent=item.q;$("progress").style.width=((index+1)/deck.length*100)+"%";$("feedback").style.display="none";$("nextBtn").style.display="none";$("options").innerHTML="";item.o.forEach((opt,i)=>{const b=document.createElement("button");b.className="option";b.innerHTML='<span class="letter">'+String.fromCharCode(65+i)+'</span><span></span>';b.lastChild.textContent=opt;b.addEventListener("click",()=>choose(i));$("options").appendChild(b)})}
+function choose(choice){if(answered)return;answered=true;total++;const item=deck[index],buttons=[...$("options").children],ok=choice===item.a;buttons.forEach((b,i)=>{b.disabled=true;if(i===item.a)b.classList.add("correct");if(i===choice&&!ok)b.classList.add("wrong")});if(ok){score++;streak++;$("feedback").className="feedback";$("feedback").innerHTML="<strong>✅ නිවැරදියි!</strong>"+item.e}else{streak=0;$("feedback").className="feedback bad";$("feedback").innerHTML="<strong>❌ උත්සාහය හොඳයි! නිවැරදි පිළිතුර: "+String.fromCharCode(65+item.a)+". "+item.o[item.a]+"</strong>"+item.e}$("feedback").style.display="block";$("total").textContent=total;$("score").textContent=score;$("percent").textContent=Math.round(score/total*100)+"%";$("streak").textContent="🔥 අඛණ්ඩව "+streak;$("nextBtn").style.display="block";$("nextBtn").textContent=index===deck.length-1?"ප්‍රතිඵල බලන්න →":"ඊළඟ ප්‍රශ්නය →"}
+function next(){if(!answered)return;if(index<deck.length-1){index++;loadQuestion()}else showResult()}
+function showResult(){ $("game").classList.add("hidden");$("result").classList.remove("hidden");let p=total?Math.round(score/total*100):0;$("finalPercent").textContent=p+"%";$("finalScore").textContent=score+" / "+total;$("circle").style.background="conic-gradient(var(--cyan) "+(p*3.6)+"deg,#2a3854 0deg)";$("message").textContent=p>=85?"අති විශිෂ්ටයි! Grammar දැනුම හොඳින් වර්ධනය වෙනවා.":p>=60?"හොඳයි! තව ටිකක් පුහුණු වුණොත් තවත් ඉහළට යන්න පුළුවන්.":"කමක් නැහැ! වැරදි පිළිතුරු නැවත උත්සාහ කරන්න."}
+function goHome(){ $("game").classList.add("hidden");$("result").classList.add("hidden");$("home").classList.remove("hidden")}
+function newRound(){deck=shuffle([...bank]);index=0;round++;loadQuestion()}
+$("startBtn").addEventListener("click",start);$("nextBtn").addEventListener("click",next);$("homeBtn").addEventListener("click",goHome);$("resultHome").addEventListener("click",goHome);$("continueBtn").addEventListener("click",()=>{$("result").classList.add("hidden");$("game").classList.remove("hidden");newRound()});
+</script>
+</body>
+</html>
